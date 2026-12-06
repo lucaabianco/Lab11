@@ -12,7 +12,7 @@ class Stazione:
 
 
     def __str__(self):
-        print(f"[{self.id}] {self.nome} ({self.localita})")
+        return f"[{self.id}] {self.nome} ({self.localita})"
 
     def __hash__(self) -> int:
         return hash(self.id)

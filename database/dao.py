@@ -36,22 +36,21 @@ class DAO:
     @staticmethod
     def get_tratte(anno):
         conn = DBConnect.get_connection()
-        if conn is None:
-            raise ConnectionError("Errore nella connessione al database")
-
         result = []
 
-        try:
-            cursor = conn.cursor(dictionary=True)
-            try:
-                query = """SELECT * FROM tratta WHERE anno <= %s ORDER BY id"""
-                cursor.execute(query, (anno,))
+        cursor = conn.cursor(dictionary=True, buffered=True)
 
-                for row in cursor:
-                    result[row["id"]] = Stazione(**row)
-            finally:
-                cursor.close()
-        finally:
-           conn.close()
+        query = """
+                SELECT *
+                FROM tratta
+                WHERE anno <= %s
+            """
 
+        cursor.execute(query, (anno,))
+
+        for row in cursor:
+            result.append(Tratta(**row))
+
+        cursor.close()
+        conn.close()
         return result
